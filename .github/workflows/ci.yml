@@ -13,7 +13,7 @@ on:
 
 jobs:
   test:
-    name: Test & Quality
+    name: Test & Quality ${{ matrix.node-version }}
     runs-on: ubuntu-latest
 
     strategy:
@@ -69,6 +69,11 @@ jobs:
         uses: codecov/codecov-action@v6
         with:
           files: ./coverage/lcov.info
+
+      - name: Upload coverage reports
+        uses: codecov/codecov-action@v6
+        with:
+          files: ./coverage/lcov.info
           flags: unittests
           name: codecov-umbrella
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -112,7 +117,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 'lts/*'
+          node-version: ${{ matrix.node-version }}
           cache: 'npm'
 
       - name: Install dependencies
