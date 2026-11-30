@@ -4,7 +4,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const { Pool } = pg;
-// ff een verandering
+// ff een verandering, tijdelijk
 // Only create pool if DATABASE_URL is configured
 const pool = process.env.DATABASE_URL
   ? new Pool({
